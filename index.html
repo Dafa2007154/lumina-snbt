@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina SNBT | Minimalist Learning</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        natural: {
+                            50: '#f8f9fa',
+                            100: '#f1f3f5',
+                            800: '#212529',
+                            900: '#1a1d20',
+                        },
+                        sage: '#8fa998'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { transition: background-color 0.3s, color 0.3s; font-family: 'Inter', sans-serif; }
+        .card { transition: all 0.3s ease; border: 1px solid rgba(0,0,0,0.05); }
+        .dark .card { border: 1px solid rgba(255,255,255,0.05); }
+    </style>
+</head>
+<body class="bg-natural-50 text-natural-800 dark:bg-natural-900 dark:text-natural-100 min-h-screen pb-24">
+
+    <nav class="p-6 flex justify-between items-center max-w-5xl mx-auto">
+        <div class="flex items-center gap-2">
+            <i class="fas fa-book-open text-sage text-2xl"></i>
+            <span class="font-semibold tracking-tight text-xl">Lumina</span>
+        </div>
+        <button onclick="toggleTheme()" class="w-10 h-10 rounded-full bg-natural-100 dark:bg-natural-800 flex items-center justify-center">
+            <i id="theme-icon" class="fas fa-moon"></i>
+        </button>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-6">
+        
+        <div class="md:col-span-8">
+            <h2 class="text-3xl font-light mb-2">Halo, <span class="font-bold">Pejuang PTN</span></h2>
+            <p class="text-slate-500 dark:text-slate-400 mb-8">Mari mulai belajar dari konsep fundamental hari ini.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="card bg-white dark:bg-natural-800 p-5 rounded-2xl shadow-sm">
+                    <span class="text-xs uppercase tracking-widest text-sage font-bold">Progress</span>
+                    <h3 class="text-lg font-medium mt-1">Penalaran Umum</h3>
+                    <div class="mt-4 w-full bg-natural-100 dark:bg-neutral-700 h-1.5 rounded-full">
+                        <div class="bg-sage h-1.5 rounded-full" style="width: 45%"></div>
+                    </div>
+                </div>
+                <div class="card bg-white dark:bg-natural-800 p-5 rounded-2xl shadow-sm">
+                    <span class="text-xs uppercase tracking-widest text-sage font-bold">Next Lesson</span>
+                    <h3 class="text-lg font-medium mt-1">Literasi B. Inggris</h3>
+                    <p class="text-sm text-slate-400 mt-2 italic">Main Idea & Inference</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="md:col-span-4 card bg-white dark:bg-natural-800 p-6 rounded-3xl flex flex-col items-center justify-center text-center">
+            <i class="fas fa-stopwatch text-slate-300 mb-2"></i>
+            <span class="text-sm text-slate-400 uppercase tracking-widest">Drilling Timer</span>
+            <div id="timer" class="text-5xl font-light my-4">25:00</div>
+            <div class="flex gap-2 w-full">
+                <button onclick="startTimer()" class="flex-1 py-3 bg-sage text-white rounded-xl text-sm font-medium">Start</button>
+                <button onclick="resetTimer()" class="px-4 py-3 bg-natural-100 dark:bg-natural-700 rounded-xl text-sm italic">Reset</button>
+            </div>
+        </div>
+
+        <div class="md:col-span-12 card bg-sage/10 dark:bg-sage/5 border-sage/20 p-6 rounded-3xl flex flex-col md:flex-row gap-6 items-center">
+            <div class="w-16 h-16 bg-white dark:bg-natural-800 rounded-full flex items-center justify-center shadow-sm">
+                <i class="fas fa-sparkles text-sage text-xl"></i>
+            </div>
+            <div class="flex-1">
+                <h3 class="font-semibold text-lg italic">Tanya Sensei-AI</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Bingung materi fundamental? Tanyakan apa saja tentang PU, PK, atau PPU.</p>
+                <input type="text" placeholder="Ketik persoalanmu di sini..." class="w-full mt-4 p-4 bg-white dark:bg-natural-900 rounded-2xl border-none focus:ring-1 focus:ring-sage outline-none transition-all">
+            </div>
+        </div>
+
+    </main>
+
+    <div class="fixed bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-md bg-white/80 dark:bg-natural-800/80 backdrop-blur-md p-4 rounded-full shadow-xl flex justify-around items-center border border-white/20">
+        <button class="text-sage"><i class="fas fa-home"></i></button>
+        <button class="text-slate-400 hover:text-sage"><i class="fas fa-chart-pie"></i></button>
+        <button class="text-slate-400 hover:text-sage"><i class="fas fa-language"></i></button>
+        <button class="text-slate-400 hover:text-sage"><i class="fas fa-user-graduate"></i></button>
+    </div>
+
+    <script>
+        // Dark Mode Logic
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.classList.replace('fa-sun', 'fa-moon');
+            } else {
+                html.classList.add('dark');
+                icon.classList.replace('fa-moon', 'fa-sun');
+            }
+        }
+
+        // Simple Timer Logic
+        let timeLeft = 1500; // 25 minutes
+        function updateTimer() {
+            const mins = Math.floor(timeLeft / 60);
+            const secs = timeLeft % 60;
+            document.getElementById('timer').textContent = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+        function startTimer() {
+            const interval = setInterval(() => {
+                if (timeLeft <= 0) clearInterval(interval);
+                else { timeLeft--; updateTimer(); }
+            }, 1000);
+        }
+        function resetTimer() {
+            timeLeft = 1500;
+            updateTimer();
+        }
+    </script>
+</body>
+                  </html>
+                  
